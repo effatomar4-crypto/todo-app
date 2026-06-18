@@ -28,7 +28,7 @@ export default function AddTodo() {
       <button
         type="submit"
         disabled={loading}
-        className="px-6 py-3 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-medium transition-colors disabled:opacity-50"
+        className="px-6 py-3 cursor-pointer active:bg-indigo-600 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-medium transition-colors disabled:opacity-50"
       >
         {loading ? '...' : '+ Add  '}
       </button>

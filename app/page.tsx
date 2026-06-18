@@ -8,12 +8,12 @@ export default async function Home() {
   const total = todos.length
 
   return (
-    <main className="min-h-screen bg-blue-400 py-12 px-4" dir="rtl">
-      <div className="max-w-lg mx-auto">
+    <main className="h-screen flex justify-center items-center bg-linear-to-b from-purple-800 via-orange-700 to-olive-800 py-12 px-4" dir="rtl">
+      <div className="w-150 flex flex-col gap-2 px-8 py-10 bg-white shadow-2xl rounded-3xl">
         <div className="mb-8">
-          <h1 className=" mb-3 text-4xl text-center font-bold text-gray-900">📝 My Tasks</h1>
-          <p className="text-gray-500 mt-1">{completed} completed task {total} from </p>
-          <div className="mt-3 h-2 bg-gray-200 rounded-full overflow-hidden">
+          <h1 className="mb-8 text-4xl text-center font-medium text-black">📝 My Tasks</h1>
+          <p className="text-black mt-1">{completed} completed task {total} from </p>
+          <div className="mt-3 h-2 bg-slate-300 rounded-full overflow-hidden">
             <div
               className="h-full bg-indigo-500 rounded-full transition-all duration-500"
               style={{ width: total ? `${(completed / total) * 100}%` : '0%' }}
@@ -34,3 +34,7 @@ export default async function Home() {
     </main>
   )
 }
+
+
+
+
