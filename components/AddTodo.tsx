@@ -1,37 +1,49 @@
-'use client'
+"use client";
 
-import { useState } from 'react'
-import { addTodo } from '@/app/actions/todo'
+import { useState } from "react";
+import { Plus } from "lucide-react";
+import { addTodo } from "@/app/actions/todo";
 
 export default function AddTodo() {
-  const [title, setTitle] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [title, setTitle] = useState("");
+  const [loading, setLoading] = useState(false);
 
   async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault()
-    if (!title.trim()) return
-    setLoading(true)
-    await addTodo(title)
-    setTitle('')
-    setLoading(false)
+    e.preventDefault();
+
+    if (!title.trim()) return;
+
+    setLoading(true);
+
+    await addTodo(title);
+
+    setTitle("");
+
+    setLoading(false);
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex gap-2 mb-6 text-black">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white rounded-3xl shadow-xl border border-gray-100 p-4 flex gap-4 items-center"
+    >
       <input
         type="text"
         value={title}
         onChange={(e) => setTitle(e.target.value)}
-        placeholder="Add New Task"
-        className="flex-1 px-4 py-3 rounded-xl border border-black focus:outline-none focus:ring-2 focus:ring-black"
+        placeholder="✨ What are you planning today?"
+        className="flex-1 bg-gray-50 text-black rounded-2xl px-5 py-4 outline-none border border-gray-200 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 transition"
       />
+
       <button
         type="submit"
         disabled={loading}
-        className="px-6 py-3 cursor-pointer active:bg-indigo-600 bg-indigo-600 text-white rounded-xl hover:bg-indigo-700 font-medium transition-colors disabled:opacity-50"
+        className="flex items-center gap-2 px-7 py-4 rounded-2xl bg-linear-to-r from-indigo-600 to-purple-600 text-white font-semibold shadow-lg hover:scale-105 hover:shadow-xl transition disabled:opacity-50 cursor-pointer"
       >
-        {loading ? '...' : '+ Add  '}
+        <Plus size={20} />
+
+        {loading ? "Adding..." : "Add Task"}
       </button>
     </form>
-  )
+  );
 }
